@@ -34,6 +34,14 @@ const mockSubjects: Subject[] = [
     department: "Biology",
     createAt: "2026-04-08T00:00:00.000Z",
   },
+  {
+    id: "4",
+    code: "Math 101",
+    name: "Integral",
+    description: "Learn how to calculate the specified area",
+    department: "Math",
+    createAt: "2026-04-08T00:00:00.000Z",
+  },
 ];
 
 const dataProvider: DataProvider = {
