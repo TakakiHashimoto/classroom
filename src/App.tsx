@@ -11,12 +11,13 @@ import "./App.css";
 import { Toaster } from "./components/refine-ui/notification/toaster";
 import { useNotificationProvider } from "./components/refine-ui/notification/use-notification-provider";
 import { ThemeProvider } from "./components/refine-ui/theme/theme-provider";
-import { dataProvider } from "./providers/data";
+
 import { BookOpen, Home } from "lucide-react";
 import { Layout } from "./components/refine-ui/layout/layout";
 import Dashboard from "./pages/Dashboard";
 import SubjectsList from "./pages/subjects/List";
 import SubjectsCreate from "./pages/subjects/SubjectsCreate";
+import { dataProvider } from "./provider/data";
 
 function App() {
   return (
@@ -25,14 +26,17 @@ function App() {
         <ThemeProvider>
           <DevtoolsProvider>
             <Refine
+              // define how to fetch data
               dataProvider={dataProvider}
               notificationProvider={useNotificationProvider()}
+              // How routing works
               routerProvider={routerProvider}
               options={{
                 syncWithLocation: true,
                 warnWhenUnsavedChanges: true,
                 projectId: "LU6sQJ-KvTBnq-iJZKSD",
               }}
+              // What resources exist
               resources={[
                 {
                   name: "dashboard",
